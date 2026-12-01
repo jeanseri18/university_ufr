@@ -63,20 +63,20 @@
 
                 <div class="row text-center" style="color:#2b6635">
                     <div class="col-6 col-md-2">
-                        <a href="{{ route('welcome') }}#a-propos{{-- route('actualité') --}}" class="nav-link text-black {{-- activeRoute('actualité') --}}">À propos</a>
+                        <a href="{{ route('welcome') }}#a-propos{{-- route('actualité') --}}" class="nav-link text-black {{ activeRoute('welcome', 'welcome.qui-sommes-nous', 'filiereCla', 'filierePro', 'alumnis', 'larecherche') }}">À propos</a>
                     </div>
                     <div class="col-6 col-md-2">
-                        <a href="{{ route('etudiant') }}" class="nav-link text-black {{ activeRoute('etudiant') }}">Étudiant(e)</a>
+                        <a href="{{ route('etudiant') }}" class="nav-link text-black {{ activeRoute('etudiant', 'etudiant.agenda', 'etudiant.liste-repartition', 'etudiant.parlons-eco', 'etudiant.opportunites.mobilite', 'etudiant.resultat-examen') }}">Étudiant(e)</a>
                     </div>
                     <div class="col-6 col-md-2">
                         <a href="{{ route('enseignant.vie-sociale') }}" class="nav-link text-black {{ activeRoute('enseignant.vie-sociale', 'enseignant.calendrier', 'enseignant.procedure', 'enseignant.cames', 'enseignant.cours.td', 'enseignant.liste', 'enseignant.opportunites.mobilite', 'enseignant.opportunites.liste', 'enseignant.mobilite.liste') }}">Enseignant(e)</a>
                     </div>
                     <div class="col-6 col-md-4">
                         {{-- <a href="{{ route('personnel-admin') }}" class="nav-link text-black {{ activeRoute('personnel-admin') }}">Personnel administratif</a> --}}
-                        <a href="{{ route('personnel-administratif.vie-sociale') }}" class="nav-link text-black {{ activeRoute('personnel-administratif.vie-sociale') }}">Personnel administratif</a>
+                        <a href="{{ route('personnel-administratif.vie-sociale') }}" class="nav-link text-black {{ activeRoute('personnel-administratif.vie-sociale', 'personnel-administratif.agenda', 'personnel-administratif.procedure', 'personnel-administratif.promotions', 'personnel-administratif.opportunites.mobilite') }}">Personnel administratif</a>
                     </div>
                     <div class="col-6 col-md-2">
-                        <a href="{{ route('partenaire.vie-sociale') }}" class="nav-link text-black {{ activeRoute('partenaire.vie-sociale') }}">Partenaires</a>
+                        <a href="{{ route('partenaire.vie-sociale') }}" class="nav-link text-black {{ activeRoute('partenaire.vie-sociale', 'partenaire.liste', 'partenaire.procedure-administrative', 'partenaire.opportunites.mobilite') }}">Partenaires</a>
                     </div>
                 </div>
 

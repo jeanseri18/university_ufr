@@ -1,11 +1,14 @@
 <?php
-namespace App\Http\Controllers;
 
-use App\Models\Document;
+namespace App\Http\Controllers\Dashboard;
+
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Document;
 
 class DocumentController extends Controller
 {
+    //
     // Afficher la liste des documents
     public function index()
     {

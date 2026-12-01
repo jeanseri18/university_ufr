@@ -7,14 +7,17 @@ use App\Http\Controllers\ParlonsEcoController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MediathequeController;
 use App\Http\Controllers\JobController;
-use App\Http\Controllers\EventController;
-use App\Http\Controllers\ActualiteController;
+use App\Http\Controllers\Dashboard\ActualiteController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Dashboard\AnnonceController;
 use App\Http\Controllers\Dashboard\ListeRepartitionController;
 use App\Http\Controllers\UserController;
+use App\Http\Controllers\Dashboard\FiliereController;
+use App\Http\Controllers\Dashboard\DocumentController;
+use App\Http\Controllers\Dashboard\EventController;
+use App\Http\Controllers\Dashboard\MotDoyenController;
 
-
+Route::get('/home', [DashboardController::class, 'index'])->name('home');
 
 /*****************************************************************************************************************************************
 **                                                                                                                                      **
@@ -68,6 +71,7 @@ Route::delete('/annonce/{id}', [AnnonceController::class, 'destroy'])->name('ann
 Route::get('/annonce/{id}/download', [AnnonceController::class, 'download'])->name('annonce.download');
 
 
+
 /*****************************************************************************************************************************************
 **                                                                                                                                      **
 **                               LISTE DE REPARTITION ROUTE                                                                             ** 
@@ -83,8 +87,60 @@ Route::get('/liste-repartition/{id}/download', [ListeRepartitionController::clas
 
 
 
+/*****************************************************************************************************************************************
+**                                                                                                                                      **
+**                               GESTION DES FILIERES ROUTE                                                                             ** 
+**                                                                                                                                      **
+*****************************************************************************************************************************************/  
+Route::get('/filieres', [FiliereController::class, 'index'])->name('filieres.index'); // Afficher toutes les filières
+Route::get('/filieres/create', [FiliereController::class, 'create'])->name('filieres.create'); // Afficher le formulaire de création
+Route::post('/filieres', [FiliereController::class, 'store'])->name('filieres.store'); // Enregistrer une nouvelle filière
+Route::get('/filieres/{id}', [FiliereController::class, 'show'])->name('filieres.show'); // Afficher une filière spécifique
+Route::get('/filieres/{id}/edit', [FiliereController::class, 'edit'])->name('filieres.edit'); // Afficher le formulaire d'édition
+Route::put('/filieres/{id}', [FiliereController::class, 'update'])->name('filieres.update'); // Mettre à jour une filière
+Route::delete('/filieres/{id}', [FiliereController::class, 'destroy'])->name('filieres.destroy'); // Supprimer une filière
 
-Route::get('/home', [DashboardController::class, 'index'])->name('home');
+
+
+/*****************************************************************************************************************************************
+**                                                                                                                                      **
+**                               GESTION DES DOCUMENT ROUTE                                                                             ** 
+**                                                                                                                                      **
+*****************************************************************************************************************************************/  
+Route::get('documents', [DocumentController::class, 'index'])->name('documents.index');
+Route::get('documents/create', [DocumentController::class, 'create'])->name('documents.create');
+Route::post('documents', [DocumentController::class, 'store'])->name('documents.store');
+Route::get('documents/{id}', [DocumentController::class, 'show'])->name('documents.show');
+
+
+
+/*****************************************************************************************************************************************
+**                                                                                                                                      **
+**                               GESTION DES EVENTS ROUTE                                                                               ** 
+**                                                                                                                                      **
+*****************************************************************************************************************************************/ 
+Route::get('/events', [EventController::class, 'index'])->name('event.index');
+Route::get('/events/create', [EventController::class, 'create']);
+Route::post('/events', [EventController::class, 'store'])->name('event.store');
+Route::get('/events/{event}/edit', [EventController::class, 'edit']);
+Route::post('/events/{event}', [EventController::class, 'update']);
+Route::delete('/events/{event}', [EventController::class, 'destroy'])->name('event.destroy');
+Route::get('/api/events', [EventController::class, 'getEvents']);
+
+
+
+/*****************************************************************************************************************************************
+**                                                                                                                                      **
+**                               GESTION MOT DU DOYEN ROUTE                                                                             ** 
+**                                                                                                                                      **
+*****************************************************************************************************************************************/ 
+Route::get('/mot-du-doyen', [MotDoyenController::class, 'index'])->name('mot-du-doyen.index');
+
+
+//////////////////////
+
+
+
 
 //route pour creer un evenement
 Route::get('/events/new_create', [EventController::class, 'new_event_create']);

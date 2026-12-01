@@ -16,8 +16,6 @@ Route::group(['prefix' => '/'], function () {
     Route::get('/filiere-pro', [PageUniversityController::class, 'filierePro'])->name('filierePro');
     Route::get('/filiere-classique', [PageUniversityController::class, 'filiereCla'])->name('filiereCla');
     Route::get('/alumnis', [PageUniversityController::class, 'alumnis'])->name('alumnis');
-    // Route::get('/actualite', [PageUniversityController::class, 'actualite'])->name('actualité');
-    // Route::get('/partenaire', [PageUniversityController::class, 'partenaire'])->name('partenaire');
     Route::get('/etudiant', [PageUniversityController::class, 'etudiant'])->name('etudiant');
     Route::get('/all-actualite', [PageUniversityController::class, 'allactualite'])->name('all.actualite');
     Route::get('/etudiant/agenda', [PageUniversityController::class, 'agenda'])->name('etudiant.agenda');
@@ -57,8 +55,6 @@ Route::group(['prefix' => 'enseignant'], function () {
     Route::get('/enseignant-cames', [ProfesseurController::class, 'cames'])->name('enseignant.cames');
     Route::get('/enseignant-rejoindre', [ProfesseurController::class, 'rejoindre'])->name('enseignant.rejoindre');
 
-    // Route::get('/agenda', [PageUniversityController::class, 'agendaEnseignant'])->name('enseignant.agenda');
-    // Route::get('/parlons-eco', [PageUniversityController::class, 'parlonsEcoEnseignant'])->name('enseignant.parlons-eco');
     Route::get('/opportunites-mobilite', [PageUniversityController::class, 'opportunitesMobiliteEnseignant'])->name('enseignant.opportunites.mobilite');
     Route::get('opportunites/liste', [PageUniversityController::class, 'opportunitesListeEnseignant'])->name('enseignant.opportunites.liste');
     Route::get('/mobilite/liste', [PageUniversityController::class, 'mobiliteListeEnseignant'])->name('enseignant.mobilite.liste');

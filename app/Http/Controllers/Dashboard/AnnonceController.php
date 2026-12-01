@@ -63,7 +63,7 @@ class AnnonceController extends Controller
         ]);
 
         $annonce = Annonce::findOrFail($request->annonce_id);
-        dd($annonce);
+        // dd($annonce);
 
         // Traitement du fichier PDF si un nouveau fichier est téléchargé
         if ($request->hasFile('fichier_pdf')) {

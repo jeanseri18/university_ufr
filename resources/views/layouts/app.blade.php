@@ -17,7 +17,7 @@
 
     @stack('styles') {{-- Inclure les styles spécifiques à une page --}}
 </head>
-<body class="layout-fixed sidebar-expand-lg bg-body-tertiary">
+<body class="layout-fixe sidebar-expand-lg bg-body-tertiary">
     <div class="app-wrapper">
         <nav class="app-header navbar navbar-expand bg-body">
             <div class="container-fluid">
@@ -128,6 +128,12 @@
                             <a href="{{ route('users.index')}}" class="nav-link" style="color:white" >
                                 <i class="nav-icon bi bi-people"></i>
                                 <p>Utilisateur</p>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#{{-- route('mot-du-doyen.index') --}}" class="nav-link" style="color:white" >
+                                <i class="nav-icon bi bi-people"></i>
+                                <p>Mot du doyen</p>
                             </a>
                         </li>
                         <li class="nav-item">

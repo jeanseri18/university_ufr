@@ -1,9 +1,10 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Dashboard;
 
-use App\Models\Actualite;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Actualite;
 use Illuminate\Support\Facades\Validator;
 
 class ActualiteController extends Controller
